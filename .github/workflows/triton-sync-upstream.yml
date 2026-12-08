@@ -1,0 +1,20 @@
+# Triton: keep this fork current with the original project.
+# Runs Saturdays 09:00 UTC (3 am Central); can also be run by hand from the Actions tab.
+# The original project's own workflows are disabled in this fork on purpose.
+# If a sync fails because the upstream changed files under .github/workflows (the built-in
+# token may not update those), use "Sync fork" on the repo page instead.
+name: Weekly upstream sync
+on:
+  schedule:
+    - cron: "0 9 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream into main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/merge-upstream" -f branch=main
